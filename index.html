@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentHub Admin Panel Prototype</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+</head>
+<body class="h-full overflow-hidden bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+  <div class="flex h-screen">
+    <nav class="w-16 lg:w-64 shrink-0 bg-white border-r border-gray-200 dark:bg-gray-900 dark:border-gray-800" aria-label="Primary">
+      <div class="h-full flex flex-col">
+        <div class="p-4 lg:p-6 border-b border-gray-200 dark:border-gray-800">
+          <div class="h-10 flex items-center justify-center lg:justify-start gap-3">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white font-semibold">A</span>
+            <div class="hidden lg:block">
+              <p class="text-sm text-gray-500 dark:text-gray-400">Internal Ops</p>
+              <p class="text-lg font-semibold">AgentHub</p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="flex-1 p-3 space-y-1">
+          <li>
+            <button type="button" data-section-link="dashboard" class="group w-full flex items-center justify-center lg:justify-start gap-3 rounded-lg px-3 py-2 bg-blue-50 text-blue-700 dark:bg-gray-800 dark:text-blue-400" aria-current="page">
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M11 2a1 1 0 0 0-2 0v6H3a1 1 0 0 0 0 2h6v6a1 1 0 0 0 2 0v-6h6a1 1 0 1 0 0-2h-6V2z"/></svg>
+              <span class="hidden lg:inline">Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-section-link="users" class="group w-full flex items-center justify-center lg:justify-start gap-3 rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 16a7 7 0 0 1 14 0v1H3v-1z"/></svg>
+              <span class="hidden lg:inline">User Management</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-section-link="agents" class="group w-full flex items-center justify-center lg:justify-start gap-3 rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M8 2h4v2h2a2 2 0 0 1 2 2v3H4V6a2 2 0 0 1 2-2h2V2zm8 9v3a2 2 0 0 1-2 2h-1v2h-2v-2H9v2H7v-2H6a2 2 0 0 1-2-2v-3h12z"/></svg>
+              <span class="hidden lg:inline">Agent Management</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-section-link="skills" class="group w-full flex items-center justify-center lg:justify-start gap-3 rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 2h8l4 4v8l-4 4H6l-4-4V6l4-4zm1 5a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2H7zm0 4a1 1 0 1 0 0 2h4a1 1 0 1 0 0-2H7z"/></svg>
+              <span class="hidden lg:inline">Skills</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-section-link="contracts" class="group w-full flex items-center justify-center lg:justify-start gap-3 rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3h12a1 1 0 0 1 1 1v4H3V4a1 1 0 0 1 1-1zm-1 7h14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6zm3 2v2h3v-2H6z"/></svg>
+              <span class="hidden lg:inline">Agent Contracts</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-section-link="errors" class="group w-full flex items-center justify-center lg:justify-start gap-3 rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2 2 17h16L10 2zm0 5a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0V8a1 1 0 0 1 1-1zm0 8a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 10 15z"/></svg>
+              <span class="hidden lg:inline">Error Log</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-6 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 flex items-center justify-between">
+        <h1 id="topbar-title" class="text-xl font-semibold">Dashboard</h1>
+        <button id="dark-toggle" type="button" aria-label="Enable dark mode" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">
+          <svg id="moon-icon" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M11.8 2.2a1 1 0 0 0-1.2 1.2A7 7 0 0 1 16.6 12a1 1 0 0 0 1.3 1.3A9 9 0 1 1 11.8 2.2z"/></svg>
+          <svg id="sun-icon" class="h-5 w-5 hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 4a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1zm0 9a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zM5 9a1 1 0 1 0 0 2H4a1 1 0 1 0 0-2h1zm11 0a1 1 0 1 0 0 2h-1a1 1 0 1 0 0-2h1zM6.2 6.2a1 1 0 0 1 1.4 0l.7.7a1 1 0 0 1-1.4 1.4l-.7-.7a1 1 0 0 1 0-1.4zm6.9 6.9a1 1 0 0 1 1.4 0l.7.7a1 1 0 0 1-1.4 1.4l-.7-.7a1 1 0 0 1 0-1.4zM13.8 6.2a1 1 0 0 1 0 1.4l-.7.7a1 1 0 0 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0zM6.9 13.1a1 1 0 0 1 0 1.4l-.7.7a1 1 0 0 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0z"/><circle cx="10" cy="10" r="3"/></svg>
+        </button>
+      </header>
+
+      <main class="flex-1 overflow-y-auto p-6 lg:p-8">
+        <section data-section="dashboard" class="space-y-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-semibold">Dashboard</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            <article class="rounded-lg shadow-sm border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-6">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="text-gray-500 dark:text-gray-400">Total revenue (this month)</p>
+                  <p class="text-3xl font-bold mt-2">$42,000</p>
+                </div>
+                <svg class="h-7 w-7 text-green-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm1 11.9V15a1 1 0 1 1-2 0v-1.1A3 3 0 0 1 7 11a1 1 0 1 1 2 0 1 1 0 1 0 1-1 3 3 0 0 1-1-5.8V4a1 1 0 1 1 2 0v.2a3 3 0 0 1 2 2.8 1 1 0 1 1-2 0 1 1 0 1 0-1 1 3 3 0 0 1 1 5.9z"/></svg>
+              </div>
+            </article>
+
+            <article class="rounded-lg shadow-sm border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-6">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="text-gray-500 dark:text-gray-400">Discount and coupon losses</p>
+                  <p class="text-3xl font-bold mt-2">$3,850</p>
+                </div>
+                <svg class="h-7 w-7 text-amber-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V5zm4 1a1 1 0 0 0-2 0v1a1 1 0 1 0 2 0V6zm0 3a1 1 0 1 0-2 0v1a1 1 0 1 0 2 0V9zm0 3a1 1 0 1 0-2 0v1a1 1 0 1 0 2 0v-1z"/></svg>
+              </div>
+            </article>
+
+            <article class="rounded-lg shadow-sm border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-6">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="text-gray-500 dark:text-gray-400">Active agents</p>
+                  <p class="text-3xl font-bold mt-2">2</p>
+                </div>
+                <svg class="h-7 w-7 text-blue-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 1 0 8 8 8 8 0 0 0-8-8zm3.7 6.3-4 4a1 1 0 0 1-1.4 0l-2-2a1 1 0 0 1 1.4-1.4L9 10.2l3.3-3.3a1 1 0 0 1 1.4 1.4z"/></svg>
+              </div>
+            </article>
+
+            <article class="rounded-lg shadow-sm border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-6">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="text-gray-500 dark:text-gray-400">Failing agents</p>
+                  <p class="text-3xl font-bold mt-2">1</p>
+                </div>
+                <svg class="h-7 w-7 text-red-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 1 0 8 8 8 8 0 0 0-8-8zm3.7 10.3a1 1 0 0 1-1.4 1.4L10 11.4l-2.3 2.3a1 1 0 1 1-1.4-1.4L8.6 10 6.3 7.7a1 1 0 0 1 1.4-1.4L10 8.6l2.3-2.3a1 1 0 0 1 1.4 1.4L11.4 10l2.3 2.3z"/></svg>
+              </div>
+            </article>
+          </div>
+
+          <div class="rounded-lg shadow-sm border-2 border-dashed border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 h-64 flex items-center justify-center">
+            <p class="text-gray-500 dark:text-gray-400">Weekly activity chart</p>
+          </div>
+        </section>
+
+        <section data-section="users" class="hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-2xl font-semibold mb-1">User Management</h2>
+              <p class="text-gray-500 dark:text-gray-400">Monitor tenant users and account health.</p>
+            </div>
+          </div>
+
+          <div class="rounded-lg shadow-sm border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-6">
+            <div class="overflow-x-auto">
+              <table class="min-w-full">
+                <thead>
+                  <tr class="text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-800">
+                    <th class="px-4 py-3">Name</th>
+                    <th class="px-4 py-3">Email</th>
+                    <th class="px-4 py-3">Plan</th>
+                    <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3"></th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body" class="text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section data-section="agents" class="hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-2xl font-semibold mb-1">Agent Management</h2>
+              <p class="text-gray-500 dark:text-gray-400">Inspect status and configure agent prompts.</p>
+            </div>
+          </div>
+
+          <div id="agents-list" class="space-y-4"></div>
+        </section>
+
+        <section data-section="skills" class="hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-2xl font-semibold mb-1">Skills</h2>
+              <p class="text-gray-500 dark:text-gray-400">Manage reusable capabilities attached to rented agents.</p>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-blue-200 bg-blue-50 dark:border-blue-900 dark:bg-gray-900 p-6">
+            <p class="text-sm text-blue-800 dark:text-blue-300">In AgentHub, a skill is a capability that can be attached to a rented agent to extend what it can do during a task.</p>
+          </div>
+
+          <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        </section>
+
+        <section data-section="contracts" class="hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-2xl font-semibold mb-1">Agent Contracts</h2>
+              <p class="text-gray-500 dark:text-gray-400">Review commercial terms and itemized pricing.</p>
+            </div>
+          </div>
+
+          <div class="rounded-lg shadow-sm border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-6">
+            <div class="overflow-x-auto">
+              <table class="min-w-full">
+                <thead>
+                  <tr class="text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-800">
+                    <th class="px-4 py-3">Client</th>
+                    <th class="px-4 py-3">Agent</th>
+                    <th class="px-4 py-3">Contracted skills</th>
+                    <th class="px-4 py-3">Start date</th>
+                    <th class="px-4 py-3">End date</th>
+                    <th class="px-4 py-3 text-right">Total paid</th>
+                    <th class="px-4 py-3"></th>
+                  </tr>
+                </thead>
+                <tbody id="contracts-table-body" class="text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section data-section="errors" class="hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-2xl font-semibold mb-1">Error Log</h2>
+              <p class="text-gray-500 dark:text-gray-400">Triage execution incidents and resolution states.</p>
+            </div>
+          </div>
+
+          <div id="errors-list" class="space-y-4"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="app-modal" class="fixed inset-0 hidden z-50">
+    <div data-modal-backdrop class="absolute inset-0 bg-black/40"></div>
+    <div class="relative h-full w-full flex items-center justify-center p-4">
+      <div data-modal-panel class="w-full max-w-2xl rounded-lg shadow-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-800">
+          <h3 id="modal-title" class="text-lg font-semibold">Detail</h3>
+          <button type="button" data-modal-close class="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Close modal">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.3 5.3a1 1 0 0 1 1.4 0L10 7.6l2.3-2.3a1 1 0 0 1 1.4 1.4L11.4 9l2.3 2.3a1 1 0 1 1-1.4 1.4L10 10.4l-2.3 2.3a1 1 0 0 1-1.4-1.4L8.6 9 6.3 6.7a1 1 0 0 1 0-1.4z"/></svg>
+          </button>
+        </div>
+        <div id="modal-body" class="p-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const appData = {
+      dashboard: {
+        revenue: '$42,000',
+        losses: '$3,850',
+        activeAgents: 2,
+        failingAgents: 1
+      },
+      agents: [
+        {
+          name: 'Atlas',
+          owner: 'Meridian Insurance',
+          status: 'active',
+          skills: ['Web Browsing', 'Document Reading'],
+          prompt: 'You are Atlas, Meridian Insurance\'s operations analyst. Collect public policy updates, summarize key clauses from uploaded documents, and report risks in concise bullet points.'
+        },
+        {
+          name: 'Ledger',
+          owner: 'Fernwood Health',
+          status: 'failing',
+          skills: ['Document Reading', 'Calendar Management'],
+          prompt: 'You are Ledger for Fernwood Health. Parse uploaded care reports, align findings to scheduling windows, and propose calendar slots for compliance reviews.'
+        },
+        {
+          name: 'Beacon',
+          owner: 'Ostry Retail',
+          status: 'active',
+          skills: ['Web Browsing', 'Data Export'],
+          prompt: 'You are Beacon for Ostry Retail. Track market pricing pages, compile weekly competitor deltas, and export structured output for merchandising teams.'
+        },
+        {
+          name: 'Quill',
+          owner: 'Northwind Legal',
+          status: 'inactive',
+          skills: ['Document Reading'],
+          prompt: 'You are Quill for Northwind Legal. Extract cited statutes from uploaded files and prepare a brief issue summary for legal review.'
+        }
+      ],
+      skills: [
+        {
+          name: 'Web Browsing',
+          description: 'Lets an agent open and read public web pages during a task.',
+          enabledCount: 2
+        },
+        {
+          name: 'Document Reading',
+          description: 'Lets an agent extract text and structure from uploaded files.',
+          enabledCount: 3
+        },
+        {
+          name: 'Calendar Management',
+          description: 'Lets an agent read availability and schedule events.',
+          enabledCount: 1
+        },
+        {
+          name: 'Data Export',
+          description: 'Lets an agent write task results to CSV or a connected sheet.',
+          enabledCount: 1
+        }
+      ],
+      users: [
+        {
+          name: 'Dana Whitlock',
+          email: 'dana.whitlock@meridian.example',
+          plan: 'Enterprise',
+          status: 'active'
+        },
+        {
+          name: 'Priya Raman',
+          email: 'priya.raman@fernwood.example',
+          plan: 'Pro',
+          status: 'active'
+        },
+        {
+          name: 'Marcus Bell',
+          email: 'marcus.bell@ostry.example',
+          plan: 'Pro',
+          status: 'suspended'
+        },
+        {
+          name: 'Ines Duarte',
+          email: 'ines.duarte@northwind.example',
+          plan: 'Starter',
+          status: 'active'
+        },
+        {
+          name: 'Tom Okafor',
+          email: 'tom.okafor@meridian.example',
+          plan: 'Enterprise',
+          status: 'invited'
+        }
+      ],
+      contracts: [
+        {
+          client: 'Meridian Insurance',
+          agent: 'Atlas',
+          contractedSkills: [
+            { name: 'Web Browsing', price: '$4,800' },
+            { name: 'Document Reading', price: '$9,600' }
+          ],
+          start: '2026-01-15',
+          end: '2026-07-15',
+          totalPaid: '$14,400'
+        },
+        {
+          client: 'Fernwood Health',
+          agent: 'Ledger',
+          contractedSkills: [
+            { name: 'Document Reading', price: '$7,200' },
+            { name: 'Calendar Management', price: '$4,500' }
+          ],
+          start: '2026-03-01',
+          end: '2026-09-01',
+          totalPaid: '$11,700'
+        },
+        {
+          client: 'Ostry Retail',
+          agent: 'Beacon',
+          contractedSkills: [
+            { name: 'Web Browsing', price: '$4,800' },
+            { name: 'Data Export', price: '$4,800' }
+          ],
+          start: '2025-11-01',
+          end: '2026-05-01',
+          totalPaid: '$9,600'
+        },
+        {
+          client: 'Northwind Legal',
+          agent: 'Quill',
+          contractedSkills: [
+            { name: 'Document Reading', price: '$6,300' }
+          ],
+          start: '2026-02-10',
+          end: '2026-08-10',
+          totalPaid: '$6,300'
+        }
+      ],
+      errors: [
+        {
+          timestamp: '2026-08-12 14:22',
+          agent: 'Ledger',
+          type: 'Timeout',
+          description: 'Document parse exceeded 30s limit on a 412-page PDF.',
+          stack: 'Error: TimeoutError\n    at parser.extract (/srv/agent/skills/document.js:188)\n    at async runTask (/srv/agent/runtime/task.js:72)\n    at async executeJob (/srv/agent/runtime/queue.js:41)',
+          resolved: false
+        },
+        {
+          timestamp: '2026-08-12 09:47',
+          agent: 'Ledger',
+          type: 'Auth',
+          description: 'Calendar provider refused the refresh token.',
+          stack: 'Error: AuthError\n    at calendar.refreshToken (/srv/agent/skills/calendar.js:53)\n    at async scheduleCheck (/srv/agent/runtime/schedule.js:102)\n    at async executeJob (/srv/agent/runtime/queue.js:41)',
+          resolved: false
+        },
+        {
+          timestamp: '2026-08-11 18:03',
+          agent: 'Beacon',
+          type: 'Rate limit',
+          description: 'Export target rejected the write after 1,000 rows.',
+          stack: 'Error: RateLimitError\n    at exporter.pushRows (/srv/agent/skills/export.js:119)\n    at async publishBatch (/srv/agent/runtime/batch.js:64)\n    at async executeJob (/srv/agent/runtime/queue.js:41)',
+          resolved: false
+        },
+        {
+          timestamp: '2026-08-11 11:15',
+          agent: 'Atlas',
+          type: 'Network',
+          description: 'Target page returned 503 three times in a row.',
+          stack: 'Error: NetworkError\n    at browser.fetchPage (/srv/agent/skills/web.js:77)\n    at async collectSignals (/srv/agent/runtime/collector.js:29)\n    at async executeJob (/srv/agent/runtime/queue.js:41)',
+          resolved: false
+        },
+        {
+          timestamp: '2026-08-10 16:38',
+          agent: 'Quill',
+          type: 'Validation',
+          description: 'Uploaded file was not a supported document type.',
+          stack: 'Error: ValidationError\n    at validator.checkMimeType (/srv/agent/skills/document.js:34)\n    at async ingestUpload (/srv/agent/runtime/upload.js:56)\n    at async executeJob (/srv/agent/runtime/queue.js:41)',
+          resolved: false
+        },
+        {
+          timestamp: '2026-08-10 08:05',
+          agent: 'Ledger',
+          type: 'Timeout',
+          description: 'Document parse exceeded 30s limit on a scanned archive.',
+          stack: 'Error: TimeoutError\n    at parser.extract (/srv/agent/skills/document.js:188)\n    at async runTask (/srv/agent/runtime/task.js:72)\n    at async executeJob (/srv/agent/runtime/queue.js:41)',
+          resolved: false
+        }
+      ]
+    };
+
+    const sectionTitles = {
+      dashboard: 'Dashboard',
+      users: 'User Management',
+      agents: 'Agent Management',
+      skills: 'Skills',
+      contracts: 'Agent Contracts',
+      errors: 'Error Log'
+    };
+
+    let openDropdownId = null;
+
+    const statusBadgeClasses = {
+      active: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+      resolved: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+      success: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+      failing: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
+      error: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
+      critical: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
+      warning: 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200',
+      suspended: 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200',
+      inactive: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
+      neutral: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
+      info: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
+      invited: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300'
+    };
+
+    const errorTypeToSeverity = {
+      Timeout: 'warning',
+      Auth: 'error',
+      'Rate limit': 'warning',
+      Network: 'warning',
+      Validation: 'info'
+    };
+
+    function createBadge(text, tone) {
+      const badge = document.createElement('span');
+      badge.className = `rounded-full px-2 py-1 text-xs font-medium ${statusBadgeClasses[tone] || statusBadgeClasses.neutral}`;
+      badge.textContent = text;
+      return badge;
+    }
+
+    function closeOpenDropdown() {
+      if (!openDropdownId) {
+        return;
+      }
+
+      const menu = document.getElementById(openDropdownId);
+      if (menu) {
+        menu.classList.add('hidden');
+      }
+      openDropdownId = null;
+    }
+
+    function openDropdown(menuId) {
+      if (openDropdownId === menuId) {
+        closeOpenDropdown();
+        return;
+      }
+
+      closeOpenDropdown();
+      const menu = document.getElementById(menuId);
+      if (menu) {
+        menu.classList.remove('hidden');
+        openDropdownId = menuId;
+      }
+    }
+
+    function userCompanyFromEmail(email) {
+      const map = {
+        'meridian.example': 'Meridian Insurance',
+        'fernwood.example': 'Fernwood Health',
+        'ostry.example': 'Ostry Retail',
+        'northwind.example': 'Northwind Legal'
+      };
+      const domain = email.split('@')[1] || '';
+      return map[domain] || 'Unknown Company';
+    }
+
+    function setSection(activeSection) {
+      const sections = document.querySelectorAll('[data-section]');
+      sections.forEach((section) => {
+        section.classList.toggle('hidden', section.getAttribute('data-section') !== activeSection);
+      });
+
+      const links = document.querySelectorAll('[data-section-link]');
+      links.forEach((link) => {
+        const isActive = link.getAttribute('data-section-link') === activeSection;
+        if (isActive) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+        link.classList.toggle('bg-blue-50', isActive);
+        link.classList.toggle('text-blue-700', isActive);
+        link.classList.toggle('dark:text-blue-400', isActive);
+        link.classList.toggle('dark:bg-gray-800', isActive);
+        link.classList.toggle('text-gray-700', !isActive);
+        link.classList.toggle('dark:text-gray-300', !isActive);
+      });
+
+      document.getElementById('topbar-title').textContent = sectionTitles[activeSection] || 'Dashboard';
+      closeOpenDropdown();
+    }
+
+    function setDarkModeIcon() {
+      const root = document.documentElement;
+      const dark = root.classList.contains('dark');
+      document.getElementById('moon-icon').classList.toggle('hidden', dark);
+      document.getElementById('sun-icon').classList.toggle('hidden', !dark);
+      document.getElementById('dark-toggle').setAttribute('aria-label', dark ? 'Enable light mode' : 'Enable dark mode');
+    }
+
+    function openModal(title, bodyNode) {
+      const modal = document.getElementById('app-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+
+      modalTitle.textContent = title;
+      modalBody.innerHTML = '';
+      modalBody.appendChild(bodyNode);
+
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      closeOpenDropdown();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('app-modal');
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function buildDefinitionList(fields) {
+      const wrapper = document.createElement('dl');
+      wrapper.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+
+      fields.forEach((field) => {
+        const cell = document.createElement('div');
+        const dt = document.createElement('dt');
+        dt.className = 'text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400';
+        dt.textContent = field.label;
+
+        const dd = document.createElement('dd');
+        dd.className = 'mt-1 text-sm';
+        dd.textContent = field.value;
+
+        cell.appendChild(dt);
+        cell.appendChild(dd);
+        wrapper.appendChild(cell);
+      });
+
+      return wrapper;
+    }
+
+    function renderUsers() {
+      const tbody = document.getElementById('users-table-body');
+      tbody.innerHTML = '';
+
+      appData.users.forEach((user, index) => {
+        const row = document.createElement('tr');
+        row.className = 'border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/40';
+
+        const menuId = `user-menu-${index}`;
+
+        row.innerHTML = `
+          <td class="px-4 py-3 font-medium">${user.name}</td>
+          <td class="px-4 py-3">${user.email}</td>
+          <td class="px-4 py-3">${user.plan}</td>
+          <td class="px-4 py-3"></td>
+          <td class="px-4 py-3 text-right">
+            <div class="relative inline-block text-left">
+              <button type="button" data-dropdown-trigger="${menuId}" class="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Open row actions">⋮</button>
+              <div id="${menuId}" class="hidden absolute right-0 mt-2 w-36 rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 z-20">
+                <button type="button" data-view-user="${index}" class="w-full text-left px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">View detail</button>
+                <button type="button" data-destructive class="w-full text-left px-3 py-2 text-sm text-red-700 dark:text-red-300 hover:bg-gray-100 dark:hover:bg-gray-800">Delete</button>
+              </div>
+            </div>
+          </td>
+        `;
+
+        row.children[3].appendChild(createBadge(user.status, user.status));
+        tbody.appendChild(row);
+      });
+    }
+
+    function renderAgents() {
+      const list = document.getElementById('agents-list');
+      list.innerHTML = '';
+
+      appData.agents.forEach((agent, index) => {
+        const article = document.createElement('article');
+        article.className = 'rounded-lg shadow-sm border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-6';
+
+        const skillsPanelId = `agent-skills-${index}`;
+        const chevronId = `agent-chevron-${index}`;
+        const menuId = `agent-menu-${index}`;
+
+        article.innerHTML = `
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-lg font-semibold">${agent.name}</p>
+              <p class="text-gray-500 dark:text-gray-400">${agent.owner}</p>
+              <div class="mt-3"></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-toggle-agent="${skillsPanelId}" data-chevron="${chevronId}" class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-gray-200 hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800" aria-label="Toggle skills">
+                <svg id="${chevronId}" class="h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.2 7.2a1 1 0 0 1 1.4 0L10 10.6l3.4-3.4a1 1 0 0 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 8.6a1 1 0 0 1 0-1.4z"/></svg>
+              </button>
+              <div class="relative inline-block text-left">
+                <button type="button" data-dropdown-trigger="${menuId}" class="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Open agent actions">⋮</button>
+                <div id="${menuId}" class="hidden absolute right-0 mt-2 w-36 rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 z-20">
+                  <button type="button" data-configure-agent="${index}" class="w-full text-left px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">Configure</button>
+                  <button type="button" data-destructive class="w-full text-left px-3 py-2 text-sm text-red-700 dark:text-red-300 hover:bg-gray-100 dark:hover:bg-gray-800">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="${skillsPanelId}" class="max-h-0 opacity-0 overflow-hidden transition-all duration-300">
+            <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-800 flex flex-wrap gap-2"></div>
+          </div>
+        `;
+
+        article.querySelector('.mt-3').appendChild(createBadge(agent.status, agent.status));
+
+        const skillsContainer = article.querySelector(`#${skillsPanelId} .flex`);
+        agent.skills.forEach((skill) => {
+          skillsContainer.appendChild(createBadge(skill, 'neutral'));
+        });
+
+        list.appendChild(article);
+      });
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      grid.innerHTML = '';
+
+      appData.skills.forEach((skill, index) => {
+        const card = document.createElement('article');
+        card.className = 'rounded-lg shadow-sm border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-6';
+        const menuId = `skill-menu-${index}`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">${skill.name}</h3>
+            <div class="relative inline-block text-left">
+              <button type="button" data-dropdown-trigger="${menuId}" class="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Open skill actions">⋮</button>
+              <div id="${menuId}" class="hidden absolute right-0 mt-2 w-36 rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 z-20">
+                <button type="button" data-view-skill="${index}" class="w-full text-left px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">View detail</button>
+                <button type="button" data-destructive class="w-full text-left px-3 py-2 text-sm text-red-700 dark:text-red-300 hover:bg-gray-100 dark:hover:bg-gray-800">Delete</button>
+              </div>
+            </div>
+          </div>
+          <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">${skill.description}</p>
+          <div class="mt-4"></div>
+        `;
+
+        card.querySelector('.mt-4').appendChild(createBadge(`${skill.enabledCount} agents enabled`, 'neutral'));
+        grid.appendChild(card);
+      });
+    }
+
+    function renderContracts() {
+      const tbody = document.getElementById('contracts-table-body');
+      tbody.innerHTML = '';
+
+      appData.contracts.forEach((contract, index) => {
+        const row = document.createElement('tr');
+        row.className = 'border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/40';
+
+        const menuId = `contract-menu-${index}`;
+
+        row.innerHTML = `
+          <td class="px-4 py-3 font-medium">${contract.client}</td>
+          <td class="px-4 py-3">${contract.agent}</td>
+          <td class="px-4 py-3"><div class="flex flex-wrap gap-1.5"></div></td>
+          <td class="px-4 py-3">${contract.start}</td>
+          <td class="px-4 py-3">${contract.end}</td>
+          <td class="px-4 py-3 text-right font-medium">${contract.totalPaid}</td>
+          <td class="px-4 py-3 text-right">
+            <div class="relative inline-block text-left">
+              <button type="button" data-dropdown-trigger="${menuId}" class="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Open contract actions">⋮</button>
+              <div id="${menuId}" class="hidden absolute right-0 mt-2 w-36 rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 z-20">
+                <button type="button" data-view-contract="${index}" class="w-full text-left px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">View detail</button>
+                <button type="button" data-destructive class="w-full text-left px-3 py-2 text-sm text-red-700 dark:text-red-300 hover:bg-gray-100 dark:hover:bg-gray-800">Delete</button>
+              </div>
+            </div>
+          </td>
+        `;
+
+        const skillsCell = row.querySelector('.flex.flex-wrap');
+        contract.contractedSkills.forEach((skill) => {
+          skillsCell.appendChild(createBadge(`${skill.name} (${skill.price})`, 'neutral'));
+        });
+
+        tbody.appendChild(row);
+      });
+    }
+
+    function renderErrors() {
+      const list = document.getElementById('errors-list');
+      list.innerHTML = '';
+
+      appData.errors.forEach((entry, index) => {
+        const article = document.createElement('article');
+        article.className = `rounded-lg shadow-sm border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-6 ${entry.resolved ? 'opacity-60' : ''}`;
+
+        const menuId = `error-menu-${index}`;
+        const severity = errorTypeToSeverity[entry.type] || 'info';
+
+        article.innerHTML = `
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-2">
+              <p class="text-xs text-gray-500 dark:text-gray-400">${entry.timestamp}</p>
+              <p class="text-base font-medium">${entry.agent}</p>
+              <p class="text-sm text-gray-700 dark:text-gray-300">${entry.description}</p>
+              <div class="flex items-center gap-2 flex-wrap" data-error-badges></div>
+            </div>
+            <div class="relative inline-block text-left">
+              <button type="button" data-dropdown-trigger="${menuId}" class="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Open error actions">⋮</button>
+              <div id="${menuId}" class="hidden absolute right-0 mt-2 w-40 rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 z-20">
+                <button type="button" data-view-error="${index}" class="w-full text-left px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">View detail</button>
+                <button type="button" data-resolve-error="${index}" class="w-full text-left px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">Mark as resolved</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const badges = article.querySelector('[data-error-badges]');
+        badges.appendChild(createBadge(entry.type, severity));
+        if (entry.resolved) {
+          badges.appendChild(createBadge('Resolved', 'resolved'));
+        }
+
+        list.appendChild(article);
+      });
+    }
+
+    function initSectionNavigation() {
+      document.querySelectorAll('[data-section-link]').forEach((button) => {
+        button.addEventListener('click', () => {
+          setSection(button.getAttribute('data-section-link'));
+        });
+      });
+    }
+
+    function initDarkModeToggle() {
+      const toggle = document.getElementById('dark-toggle');
+      toggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        setDarkModeIcon();
+      });
+      setDarkModeIcon();
+    }
+
+    function initModalControls() {
+      document.querySelector('[data-modal-backdrop]').addEventListener('click', closeModal);
+      document.querySelector('[data-modal-panel]').addEventListener('click', (event) => {
+        event.stopPropagation();
+      });
+      document.querySelector('[data-modal-close]').addEventListener('click', closeModal);
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeModal();
+          closeOpenDropdown();
+        }
+      });
+    }
+
+    function buildUserModal(index) {
+      const user = appData.users[index];
+      const node = buildDefinitionList([
+        { label: 'Name', value: user.name },
+        { label: 'Email', value: user.email },
+        { label: 'Plan', value: user.plan },
+        { label: 'Status', value: user.status },
+        { label: 'Owning company', value: userCompanyFromEmail(user.email) }
+      ]);
+      openModal(user.name, node);
+    }
+
+    function buildAgentModal(index) {
+      const agent = appData.agents[index];
+      const wrapper = document.createElement('div');
+      wrapper.className = 'space-y-4';
+
+      const label = document.createElement('label');
+      label.className = 'block text-sm font-medium';
+      label.setAttribute('for', 'agent-prompt');
+      label.textContent = 'System prompt';
+
+      const textarea = document.createElement('textarea');
+      textarea.id = 'agent-prompt';
+      textarea.rows = 6;
+      textarea.className = 'w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-950';
+      textarea.value = agent.prompt;
+
+      const save = document.createElement('button');
+      save.type = 'button';
+      save.className = 'inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700';
+      save.textContent = 'Save';
+      save.addEventListener('click', closeModal);
+
+      wrapper.appendChild(label);
+      wrapper.appendChild(textarea);
+      wrapper.appendChild(save);
+
+      openModal(`Configure ${agent.name}`, wrapper);
+    }
+
+    function buildSkillModal(index) {
+      const skill = appData.skills[index];
+      const enabledAgents = appData.agents.filter((agent) => agent.skills.includes(skill.name)).map((agent) => agent.name);
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'space-y-4';
+
+      const details = buildDefinitionList([
+        { label: 'Skill', value: skill.name },
+        { label: 'Description', value: skill.description },
+        { label: 'Enabled count', value: String(skill.enabledCount) }
+      ]);
+
+      const agentsBlock = document.createElement('div');
+      agentsBlock.className = 'space-y-2';
+      const title = document.createElement('p');
+      title.className = 'text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400';
+      title.textContent = 'Agents using this skill';
+      const agentList = document.createElement('div');
+      agentList.className = 'flex flex-wrap gap-2';
+
+      enabledAgents.forEach((agentName) => {
+        agentList.appendChild(createBadge(agentName, 'neutral'));
+      });
+
+      agentsBlock.appendChild(title);
+      agentsBlock.appendChild(agentList);
+      wrapper.appendChild(details);
+      wrapper.appendChild(agentsBlock);
+
+      openModal(`${skill.name} detail`, wrapper);
+    }
+
+    function buildContractModal(index) {
+      const contract = appData.contracts[index];
+      const wrapper = document.createElement('div');
+      wrapper.className = 'space-y-6';
+
+      const details = buildDefinitionList([
+        { label: 'Client', value: contract.client },
+        { label: 'Agent', value: contract.agent },
+        { label: 'Start date', value: contract.start },
+        { label: 'End date', value: contract.end }
+      ]);
+
+      const tableWrap = document.createElement('div');
+      tableWrap.className = 'rounded-lg border border-gray-200 dark:border-gray-800 overflow-hidden';
+
+      const table = document.createElement('table');
+      table.className = 'min-w-full text-sm';
+
+      const tbody = document.createElement('tbody');
+      contract.contractedSkills.forEach((item) => {
+        const tr = document.createElement('tr');
+        tr.className = 'border-b border-gray-200 dark:border-gray-800';
+        tr.innerHTML = `<td class="px-4 py-3">${item.name}</td><td class="px-4 py-3 text-right">${item.price}</td>`;
+        tbody.appendChild(tr);
+      });
+
+      const totalRow = document.createElement('tr');
+      totalRow.className = 'bg-gray-50 dark:bg-gray-800/40';
+      totalRow.innerHTML = `<td class="px-4 py-3 font-semibold">Total</td><td class="px-4 py-3 text-right font-semibold">${contract.totalPaid}</td>`;
+      tbody.appendChild(totalRow);
+
+      table.appendChild(tbody);
+      tableWrap.appendChild(table);
+
+      wrapper.appendChild(details);
+      wrapper.appendChild(tableWrap);
+
+      openModal(`${contract.client} contract detail`, wrapper);
+    }
+
+    function buildErrorModal(index) {
+      const entry = appData.errors[index];
+      const wrapper = document.createElement('div');
+      wrapper.className = 'space-y-5';
+
+      const details = buildDefinitionList([
+        { label: 'Timestamp', value: entry.timestamp },
+        { label: 'Agent', value: entry.agent },
+        { label: 'Type', value: entry.type },
+        { label: 'Description', value: entry.description }
+      ]);
+
+      const traceWrapper = document.createElement('div');
+      traceWrapper.className = 'rounded-lg bg-gray-100 p-4 dark:bg-gray-800';
+
+      const trace = document.createElement('pre');
+      trace.className = 'font-mono text-xs text-gray-700 dark:text-gray-200 whitespace-pre-wrap';
+      trace.textContent = entry.stack;
+
+      traceWrapper.appendChild(trace);
+      wrapper.appendChild(details);
+      wrapper.appendChild(traceWrapper);
+
+      openModal(`${entry.type} trace`, wrapper);
+    }
+
+    function initDelegatedInteractions() {
+      document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-dropdown-trigger]');
+        if (trigger) {
+          openDropdown(trigger.getAttribute('data-dropdown-trigger'));
+          return;
+        }
+
+        const toggleAgent = event.target.closest('[data-toggle-agent]');
+        if (toggleAgent) {
+          const panel = document.getElementById(toggleAgent.getAttribute('data-toggle-agent'));
+          const chevron = document.getElementById(toggleAgent.getAttribute('data-chevron'));
+          const expanded = panel.classList.contains('max-h-40');
+
+          panel.classList.toggle('max-h-0', expanded);
+          panel.classList.toggle('opacity-0', expanded);
+          panel.classList.toggle('max-h-40', !expanded);
+          panel.classList.toggle('opacity-100', !expanded);
+          chevron.classList.toggle('rotate-180', !expanded);
+          return;
+        }
+
+        const userAction = event.target.closest('[data-view-user]');
+        if (userAction) {
+          buildUserModal(Number(userAction.getAttribute('data-view-user')));
+          return;
+        }
+
+        const configureAction = event.target.closest('[data-configure-agent]');
+        if (configureAction) {
+          buildAgentModal(Number(configureAction.getAttribute('data-configure-agent')));
+          return;
+        }
+
+        const skillAction = event.target.closest('[data-view-skill]');
+        if (skillAction) {
+          buildSkillModal(Number(skillAction.getAttribute('data-view-skill')));
+          return;
+        }
+
+        const contractAction = event.target.closest('[data-view-contract]');
+        if (contractAction) {
+          buildContractModal(Number(contractAction.getAttribute('data-view-contract')));
+          return;
+        }
+
+        const errorAction = event.target.closest('[data-view-error]');
+        if (errorAction) {
+          buildErrorModal(Number(errorAction.getAttribute('data-view-error')));
+          return;
+        }
+
+        const resolveAction = event.target.closest('[data-resolve-error]');
+        if (resolveAction) {
+          const errorIndex = Number(resolveAction.getAttribute('data-resolve-error'));
+          appData.errors[errorIndex].resolved = true;
+          renderErrors();
+          closeOpenDropdown();
+          return;
+        }
+
+        const destructiveAction = event.target.closest('[data-destructive]');
+        if (destructiveAction) {
+          closeOpenDropdown();
+          return;
+        }
+
+        if (!event.target.closest('[id^="user-menu-"]') && !event.target.closest('[id^="agent-menu-"]') && !event.target.closest('[id^="skill-menu-"]') && !event.target.closest('[id^="contract-menu-"]') && !event.target.closest('[id^="error-menu-"]')) {
+          closeOpenDropdown();
+        }
+      });
+    }
+
+    function initApp() {
+      renderUsers();
+      renderAgents();
+      renderSkills();
+      renderContracts();
+      renderErrors();
+
+      initSectionNavigation();
+      initDarkModeToggle();
+      initModalControls();
+      initDelegatedInteractions();
+      setSection('dashboard');
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
